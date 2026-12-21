@@ -53,7 +53,7 @@ function report(x){return ['گزارش محاسبات پیشرفته گمرکی'
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
 $('vatExemptBtn').onclick=()=>{vatExempt=!vatExempt;calc();toast(vatExempt?'معافیت مالیات ارزش افزوده اعمال شد':'معافیت مالیات ارزش افزوده لغو شد')};
 $('permilExemptBtn').onclick=()=>{permilExempt=!permilExempt;calc();toast(permilExempt?'معافیت دوازده در هزار اعمال شد':'معافیت دوازده در هزار لغو شد')};
-$(''wasteExemptBtn').onclick=()=>{wasteExempt=!wasteExempt;calc();toast(wasteExempt?'معافیت پسماند اعمال شد':'معافیت پسماند لغو شد')};
+$('wasteExemptBtn').onclick=()=>{wasteExempt=!wasteExempt;calc();toast(wasteExempt?'معافیت پسماند اعمال شد':'معافیت پسماند لغو شد')};
 $('reset').onclick=()=>{$('goods').value='';$('tariff').value='';$('currency').selectedIndex=0;vatExempt=false;permilExempt=false;wasteExempt=false;calc();syncCurrencyButtons();$('goods').focus()};
 $('showFeeBtn').onclick=()=>{feeVisible=true;calc()};$('hideFeeBtn').onclick=()=>{feeVisible=false;calc()};
 $('pdf').onclick=()=>{calc();window.print()};
@@ -70,9 +70,7 @@ $('setpin').onclick=()=>showPin('set');$('lock').onclick=()=>hasPin()?showPin('u
 $('cancelPin').onclick=()=>overlay.classList.remove('show');
 $('unlock').onclick=()=>{let p=$('pinInput').value;if(mode==='set'){if(p.length<4){toast('رمز باید حداقل ۴ رقم/نویسه باشد');return}localStorage.setItem('customsPin',p);overlay.classList.remove('show');toast('رمز محلی تنظیم شد')}else{if(p===localStorage.getItem('customsPin')){overlay.classList.remove('show');toast('قفل باز شد')}else toast('رمز واردشده صحیح نیست')}};
 if(hasPin())showPin('unlock');calc();
-// PWA install prompt
-let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});
-$('install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true};
+// نصب PWA در iOS از مسیر Share > Add to Home Screen انجام می‌شود.
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 
 // Navigation and interface shortcuts
