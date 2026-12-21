@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#082b58"><meta name="description" content="سامانه محاسبات پیشرفته گمرکی">
+<meta name="theme-color" content="#082b58"><meta name="app-version" content="v13"><meta name="description" content="سامانه محاسبات پیشرفته گمرکی">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="گمرک ایران">
 <title>محاسبات پیشرفته گمرکی | گمرک ایران</title>
 <style>
@@ -43,7 +43,7 @@
 <div class="overlay" id="overlay"><div class="login"><h2 id="loginTitle">قفل سامانه</h2><p id="loginText">برای ادامه، رمز محلی را وارد کنید.</p><input id="pinInput" type="password" inputmode="numeric" placeholder="رمز محلی"><div class="buttons"><button class="primary" id="unlock">ورود</button><button class="secondary" id="cancelPin">انصراف</button></div></div></div><div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id), fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
-function num(v){let s=String(v||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'').replace(/٫/g,'.');let n=Number(s);return Number.isFinite(n)&&n>=0?n:0}
+function num(v){let s=String(v??'').trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,\s]/g,'').replace(/[٪%]/g,'').replace(/٫/g,'.');let n=Number(s);return Number.isFinite(n)&&n>=0?n:0}
 function setv(id,n){$(id).textContent=fmt.format(n)}function sett(id,n){$(id).textContent=fmt.format(n)}
 let vatExempt=false, permilExempt=false, wasteExempt=false, feeVisible=true;
 function syncVatExemptButton(){const b=$('vatExemptBtn');b.classList.toggle('active',vatExempt);b.setAttribute('aria-pressed',String(vatExempt));b.textContent=vatExempt?'لغو معافیت':'معافیت';const p=$('permilExemptBtn');p.classList.toggle('active',permilExempt);p.setAttribute('aria-pressed',String(permilExempt));p.textContent=permilExempt?'لغو معافیت':'معافیت';const w=$('wasteExemptBtn');w.classList.toggle('active',wasteExempt);w.setAttribute('aria-pressed',String(wasteExempt));w.textContent=wasteExempt?'لغو معافیت':'معافیت'}
