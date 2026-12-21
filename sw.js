@@ -1,4 +1,4 @@
-const CACHE_NAME = 'customs-pro-v12-offline-1';
+const CACHE_NAME = 'customs-pro-v13-offline-1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -32,11 +32,22 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-
   event.respondWith((async () => {
+    const isPage = request.mode === 'navigate' || request.destination === 'document';
+    if (isPage) {
+      try {
+        const fresh = await fetch(request, { cache: 'no-store' });
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put('./index.html', fresh.clone()).catch(() => {});
+        }
+        return fresh;
+      } catch (error) {
+        return (await caches.match('./index.html')) || Response.error();
+      }
+    }
     const cached = await caches.match(request, { ignoreSearch: true });
     if (cached) return cached;
-
     try {
       const response = await fetch(request);
       if (response && response.ok) {
@@ -45,9 +56,6 @@ self.addEventListener('fetch', event => {
       }
       return response;
     } catch (error) {
-      if (request.mode === 'navigate') {
-        return (await caches.match('./index.html')) || Response.error();
-      }
       return Response.error();
     }
   })());
